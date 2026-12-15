@@ -1,0 +1,10 @@
+{
+  "name": "ParkFlow",
+  "short_name": "ParkFlow",
+  "description": "Digital parking management platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#12284f",
+  "theme_color": "#12284f",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
