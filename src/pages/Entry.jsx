@@ -15,12 +15,16 @@ export default function Entry({ slots, sessions, presetSlot, onRegister, onCance
   }
   const removePhoto = () => { if (photo) URL.revokeObjectURL(photo.url); setPhoto(null) }
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
     const er = validateEntry(f, slots, sessions)
     setErrors(er)
     if (Object.keys(er).length) return
-    setTicket(onRegister({ ...f, plate: formatPlate(f.plate), photo: photo?.url || null }))
+    try {
+      setTicket(await onRegister({ ...f, plate: formatPlate(f.plate), photo: photo?.url || null }))
+    } catch (error) {
+      setErrors({ slot: error.message })
+    }
   }
   const bad = (k) => (errors[k] ? 'border-red-400 bg-red-50' : '')
 

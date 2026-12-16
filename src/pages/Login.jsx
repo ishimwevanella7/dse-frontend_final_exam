@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { USERS, PASSWORD } from '../data'
 import { btnPrimary, inputCls, Field } from '../components/ui'
+import { api } from '../lib/api'
 
 const isEmail = (v) => /^\S+@\S+\.\S+$/.test(v)
 const isPhone = (v) => /^\+?\d{9,13}$/.test(v.replace(/\s/g, ''))
@@ -14,7 +15,7 @@ export default function Login({ onLogin }) {
   const [errors, setErrors] = useState({})
   const [reset, setReset] = useState(false)
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
     const er = {}
     const v = id.trim()
@@ -24,10 +25,13 @@ export default function Login({ onLogin }) {
     else if (pw.length < 6) er.pw = 'Password must be at least 6 characters.'
     if (Object.keys(er).length) return setErrors(er)
 
-    const user = USERS.find((u) => u.email === v.toLowerCase() || digits(u.phone) === digits(v))
-    if (!user || pw !== PASSWORD) return setErrors({ form: 'Email or password is incorrect. Try again.' })
-    setErrors({})
-    onLogin(user)
+    try {
+      const user = await api.login(v, pw)
+      setErrors({})
+      onLogin(user)
+    } catch {
+      setErrors({ form: 'Email or password is incorrect. Try again.' })
+    }
   }
   const bad = (k) => (errors[k] || errors.form ? 'border-red-400 bg-red-50' : '')
 
