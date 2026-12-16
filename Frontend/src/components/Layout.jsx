@@ -22,7 +22,7 @@ export default function Layout({ page, setPage, user, onLogout, children }) {
 
   return (
     <div className="min-h-screen lg:flex">
-      <aside className="hidden w-64 shrink-0 flex-col bg-navy p-4 lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col bg-navy p-4 lg:sticky lg:top-0 lg:h-screen lg:flex">
         <div className="mb-6 flex items-center gap-2 text-xl font-bold text-white">
           <span className="grid size-8 place-items-center rounded-lg bg-brand">P</span> ParkFlow
         </div>
